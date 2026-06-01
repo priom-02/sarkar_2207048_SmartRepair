@@ -442,6 +442,577 @@ footer {
     }
 }
 
+/* Form Styling */
+input, textarea, select {
+    font-family: var(--font-family);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    background-color: var(--color-dark-tertiary);
+    border: 1px solid var(--color-border-light);
+    color: var(--color-text-primary);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background-color: var(--color-dark-secondary);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-secondary);
+}
+
+/* Password field reveal icon styling */
+input[type="password"]::-webkit-credentials-auto-fill-button {
+    filter: invert(1) brightness(1.2);
+}
+
+/* Chrome password reveal button - make it visible on dark background */
+input[type="password"] {
+    color-scheme: dark;
+}
+
+/* Form Group Spacing */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group.link {
+    text-align: right;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-primary);
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background-color: var(--color-border-light);
+    margin: 2rem 0;
+}
+
+.divider-text {
+    text-align: center;
+    position: relative;
+    margin: 2rem 0;
+}
+
+.divider-text::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--color-border-light);
+}
+
+.divider-text span {
+    position: relative;
+    background-color: var(--color-dark-base);
+    padding: 0 1rem;
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Links */
+.link-accent {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-semibold);
+    transition: color 0.2s ease;
+}
+
+.link-accent:hover {
+    color: var(--color-accent-light);
+}
+
+.link-text {
+    color: var(--color-text-secondary);
+    transition: color 0.2s ease;
+}
+
+.link-text:hover {
+    color: var(--color-text-primary);
+}
+
+/* Auth Container */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 28rem;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-header .logo {
+    font-size: 1.75rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.auth-header .subtitle {
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.auth-footer p {
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+}
+
+.auth-footer a {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-semibold);
+    transition: color 0.2s ease;
+}
+
+.auth-footer a:hover {
+    color: var(--color-accent-light);
+}
+
+/* Card Variant Styles */
+.card-accent-border {
+    background-color: var(--color-dark-secondary);
+    border: 1px solid var(--color-border-light);
+    transition: all 0.2s ease;
+}
+
+.card-accent-border:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+/* Navigation Specific */
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--color-border-light);
+    background-color: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+}
+
+.nav-container {
+    max-width: 80rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.logo:hover {
+    color: var(--color-accent);
+}
+
+.logo-accent {
+    color: var(--color-accent);
+}
+
+.logo-white {
+    color: var(--color-text-primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-left: auto;
+}
+
+.user-name {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+}
+
+.nav-links a {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-accent);
+}
+
+.nav-links .btn-secondary {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 10rem 1.5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.hero-content {
+    max-width: 60rem;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.hero-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.accent-text {
+    color: var(--color-accent);
+}
+
+/* Emergency Alert */
+.emergency-alert {
+    background-color: rgba(255, 62, 0, 0.05);
+    border-bottom: 2px solid var(--color-accent);
+    padding: 2rem 1.5rem;
+}
+
+.emergency-content {
+    max-width: 80rem;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.emergency-text h3 {
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.emergency-text p {
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+}
+
+/* Services Section */
+.services-section {
+    padding: 4rem 1.5rem;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-header h2 {
+    margin-bottom: 1rem;
+}
+
+.section-header p {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.service-card {
+    background-color: var(--color-dark-secondary);
+    border: 1px solid var(--color-border-light);
+    padding: 2rem;
+    transition: all 0.2s ease;
+}
+
+.service-card:hover {
+    border-color: var(--color-accent);
+}
+
+.service-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+}
+
+.service-card p {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+/* How It Works */
+.how-it-works {
+    background-color: var(--color-dark-secondary);
+    padding: 4rem 1.5rem;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.step-card {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--color-border-light);
+    padding: 2rem;
+    text-align: center;
+}
+
+.step-number {
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.step-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+}
+
+.step-card p {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+/* CTA Section */
+.cta-section,
+.main-cta {
+    padding: 4rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border-light);
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.main-cta {
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.main-cta h2 {
+    margin-bottom: 1rem;
+}
+
+.main-cta p {
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.cta-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--color-dark-secondary);
+    border-top: 1px solid var(--color-border-light);
+    padding: 3rem 1.5rem 1.5rem;
+}
+
+.footer-content {
+    max-width: 80rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-column h4 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.footer-column p {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.footer-column ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer-column ul li a {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.footer-column ul li a:hover {
+    color: var(--color-accent);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border-light);
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.footer-bottom p {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Checkbox Styling */
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem !important;
+}
+
+.checkbox input[type="checkbox"] {
+    width: auto;
+    min-width: 1rem;
+    height: 1rem;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+}
+
+.checkbox label {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0 !important;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    display: inline;
+    cursor: pointer;
+}
+
+.checkbox label a {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-semibold);
+    transition: color 0.2s ease;
+}
+
+.checkbox label a:hover {
+    color: var(--color-accent-light);
+}
+
+/* Responsive */
 @media (max-width: 767px) {
     .hidden-mobile {
         display: none;
@@ -453,5 +1024,48 @@ footer {
     
     h2, .display-lg {
         font-size: 1.5rem;
+    }
+    
+    .auth-box {
+        max-width: 100%;
+    }
+    
+    .hero-section {
+        padding: 6rem 1.5rem 3rem;
+        min-height: auto;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .nav-links {
+        gap: 1rem;
+    }
+    
+    .nav-links a {
+        font-size: 0.75rem;
+    }
+    
+    .emergency-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hero-cta {
+        flex-direction: column;
+    }
+    
+    .hero-cta .btn {
+        width: 100%;
+    }
+    
+    .services-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .grid-cols-3 {
+        grid-template-columns: 1fr;
     }
 }

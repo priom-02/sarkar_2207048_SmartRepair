@@ -1,51 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - SmartRepair</title>
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
-    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @else
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Register - SmartRepair</title>
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    @endif
-</head>
-<body style="min-height: 100vh; display: flex; align-items: center; justify-content: center;">
-    <div style="width: 100%; max-width: 28rem; padding: 1.5rem;">
-        <div style="text-align: center; margin-bottom: 2rem;">
-            <h1 class="display-md mb-4"><span class="text-accent">SMART</span>REPAIR</h1>
-            <p class="text-secondary">Create your account</p>
+    </head>
+    <body>
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-header">
+                    <h1 class="display-lg">CREATE ACCOUNT</h1>
+                    <p>Join thousands of users finding trusted repair services</p>
+                </div>
+
+                <form method="POST" action="{{ route('register.store') }}" class="auth-form">
+                    @csrf
+
+                    @if ($errors->any())
+                        <div class="error-box" style="background-color: rgba(255, 62, 0, 0.1); border: 1px solid var(--color-accent); padding: 1rem; margin-bottom: 1.5rem; color: var(--color-accent); font-size: 0.875rem;">
+                            <strong>Registration failed:</strong>
+                            <ul style="list-style: none; padding: 0.5rem 0 0 0; margin: 0;">
+                                @foreach ($errors->all() as $error)
+                                    <li>• {{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <div class="form-group">
+                        <label for="name">FULL NAME</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="John Doe"
+                            value="{{ old('name') }}"
+                            required
+                            autofocus
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">EMAIL ADDRESS</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="your@email.com"
+                            value="{{ old('email') }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">PASSWORD</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="••••••••"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password_confirmation">CONFIRM PASSWORD</label>
+                        <input 
+                            type="password" 
+                            id="password_confirmation" 
+                            name="password_confirmation" 
+                            placeholder="••••••••"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to <a href="#" class="link-accent">Terms of Service</a> and <a href="#" class="link-accent">Privacy Policy</a></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">CREATE ACCOUNT</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="{{ route('login') }}" class="accent-text">Sign in</a></p>
+                </div>
+            </div>
         </div>
-        
-        <form class="card p-8" style="display: flex; flex-direction: column; gap: 1.5rem;">
-            <div>
-                <label class="font-semibold uppercase mb-2" style="display: block; font-size: 0.875rem; margin-bottom: 0.5rem;">Full Name</label>
-                <input type="text" required style="width: 100%; background-color: var(--color-dark-secondary); border: 1px solid var(--color-border-light); padding: 0.5rem 1rem; color: var(--color-text-primary);" placeholder="Your Name">
-            </div>
-            
-            <div>
-                <label class="font-semibold uppercase mb-2" style="display: block; font-size: 0.875rem; margin-bottom: 0.5rem;">Email</label>
-                <input type="email" required style="width: 100%; background-color: var(--color-dark-secondary); border: 1px solid var(--color-border-light); padding: 0.5rem 1rem; color: var(--color-text-primary);" placeholder="your@email.com">
-            </div>
-            
-            <div>
-                <label class="font-semibold uppercase mb-2" style="display: block; font-size: 0.875rem; margin-bottom: 0.5rem;">Password</label>
-                <input type="password" required style="width: 100%; background-color: var(--color-dark-secondary); border: 1px solid var(--color-border-light); padding: 0.5rem 1rem; color: var(--color-text-primary);" placeholder="••••••••">
-            </div>
-            
-            <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
-                CREATE ACCOUNT
-            </button>
-        </form>
-        
-        <div style="text-align: center; margin-top: 1.5rem;">
-            <p class="text-secondary">
-                Already have an account? 
-                <a href="{{ route('login') }}" class="text-accent font-semibold">SIGN IN</a>
-            </p>
-        </div>
-    </div>
-</body>
+    </body>
 </html>
