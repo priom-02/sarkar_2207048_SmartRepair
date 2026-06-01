@@ -56,6 +56,27 @@
                     </div>
 
                     <div class="form-group">
+                        <label for="phone">PHONE NUMBER</label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone" 
+                            placeholder="(123) 456-7890"
+                            value="{{ old('phone') }}"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">ADDRESS</label>
+                        <textarea 
+                            id="address" 
+                            name="address" 
+                            placeholder="Street address, city, zip code..."
+                            rows="2"
+                        >{{ old('address') }}</textarea>
+                    </div>
+
+                    <div class="form-group">
                         <label for="password">PASSWORD</label>
                         <input 
                             type="password" 

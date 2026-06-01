@@ -103,10 +103,10 @@
                     <div>
                         <h2 class="display-md" style="margin-bottom: 1.5rem;">ACCOUNT SETTINGS</h2>
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
-                            <a href="#" class="card" style="padding: 1.5rem; text-align: center; transition: all 0.2s ease;">
+                            <a href="{{ route('profile') }}" class="card" style="padding: 1.5rem; text-align: center; transition: all 0.2s ease;">
                                 <div style="font-size: 1.5rem; margin-bottom: 1rem;">👤</div>
                                 <h3 style="font-size: 0.875rem; text-transform: uppercase; margin-bottom: 0.5rem;">Profile</h3>
-                                <p class="text-secondary" style="font-size: 0.75rem;">Edit your information</p>
+                                <p class="text-secondary" style="font-size: 0.75rem;">View and edit your profile</p>
                             </a>
                             <a href="#" class="card" style="padding: 1.5rem; text-align: center; transition: all 0.2s ease;">
                                 <div style="font-size: 1.5rem; margin-bottom: 1rem;">🔐</div>
