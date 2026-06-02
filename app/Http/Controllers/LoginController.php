@@ -26,6 +26,13 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $request->has('remember'))) {
             // Login successful
             $request->session()->regenerate();
+            
+            // Redirect based on user role
+            $user = Auth::user();
+            if ($user->role === 'technician') {
+                return redirect()->route('technician.dashboard')->with('success', 'Logged in successfully!');
+            }
+            
             return redirect()->route('dashboard')->with('success', 'Logged in successfully!');
         }
 

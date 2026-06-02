@@ -58,7 +58,7 @@
                             <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; text-transform: uppercase;">NEW REPAIR REQUEST</h3>
                             <p class="text-secondary">Start a new repair request and get instant quotes</p>
                         </div>
-                        <a href="#" class="btn btn-primary" style="align-self: flex-start;">CREATE REQUEST</a>
+                        <a href="{{ route('service-requests.create') }}" class="btn btn-primary" style="align-self: flex-start;">CREATE REQUEST</a>
                     </div>
 
                     <!-- Emergency Service Card -->
@@ -82,13 +82,171 @@
 
                 <!-- Content Section -->
                 <div style="border-top: 1px solid var(--color-border-light); padding-top: 3rem;">
-                    <!-- Active Requests Section -->
+                    <!-- Technician Proposals Section -->
+                    <div style="margin-bottom: 3rem;">
+                        <h2 class="display-md" style="margin-bottom: 1.5rem;">TECHNICIAN PROPOSALS</h2>
+                        @forelse ($pendingProposals as $proposal)
+                            <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+                                <!-- Header with Service Type and Status -->
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;">
+                                    <div>
+                                        <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;">
+                                            @switch($proposal->service_type)
+                                                @case('plumbing')
+                                                    🔧 Plumbing Request
+                                                    @break
+                                                @case('electrical')
+                                                    ⚡ Electrical Request
+                                                    @break
+                                                @case('appliance')
+                                                    🏠 Appliance Repair Request
+                                                    @break
+                                                @case('hvac')
+                                                    ❄️ HVAC Request
+                                                    @break
+                                                @case('home-maintenance')
+                                                    🏡 Home Maintenance Request
+                                                    @break
+                                                @case('locksmith')
+                                                    🔐 Locksmith Request
+                                                    @break
+                                            @endswitch
+                                        </h3>
+                                        <p class="text-secondary" style="font-size: 0.875rem;">📍 {{ $proposal->location }}</p>
+                                    </div>
+                                    <div style="background-color: rgba(255, 62, 0, 0.1); padding: 0.75rem 1rem; border: 1px solid var(--color-accent); border-radius: 4px;">
+                                        <p style="font-size: 0.75rem; text-transform: uppercase; color: var(--color-text-secondary); margin-bottom: 0.25rem;">Status</p>
+                                        <p style="color: var(--color-accent); font-weight: var(--font-weight-bold);">⏳ AWAITING RESPONSE</p>
+                                    </div>
+                                </div>
+
+                                <!-- Technician Profile Section -->
+                                <div style="background-color: var(--color-dark-secondary); border: 1px solid var(--color-border-light); padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 4px;">
+                                    <p style="font-size: 0.875rem; text-transform: uppercase; color: var(--color-accent); margin-bottom: 1rem;">Proposed By</p>
+                                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                                        <div style="width: 80px; height: 80px; background-color: var(--color-dark-tertiary); border: 2px solid var(--color-accent); display: flex; align-items: center; justify-content: center; font-size: 2rem; border-radius: 4px;">
+                                            @if ($proposal->technician->profile_picture)
+                                                <img src="{{ asset('storage/profile-pictures/' . basename($proposal->technician->profile_picture)) }}" alt="Technician" style="width: 100%; height: 100%; object-fit: cover; border-radius: 2px;">
+                                            @else
+                                                👤
+                                            @endif
+                                        </div>
+                                        <div>
+                                            <h4 style="font-size: 1.125rem; margin-bottom: 0.25rem;">{{ $proposal->technician->name }}</h4>
+                                            <p class="text-secondary" style="font-size: 0.875rem; margin-bottom: 0.5rem;">📞 {{ $proposal->technician->phone }}</p>
+                                            @if ($proposal->technician->hourly_rate)
+                                                <p style="font-size: 0.875rem; color: var(--color-accent); font-weight: var(--font-weight-bold);">${{ $proposal->technician->hourly_rate }}/hour</p>
+                                            @endif
+                                        </div>
+                                    </div>
+
+                                    <!-- Technician Stats -->
+                                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--color-border-light); padding-top: 1rem;">
+                                        <div>
+                                            <p class="text-secondary" style="font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem;">Experience</p>
+                                            <p style="font-weight: var(--font-weight-bold);">{{ $proposal->technician->years_of_experience }} years</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-secondary" style="font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem;">Skills</p>
+                                            <p style="font-weight: var(--font-weight-bold); font-size: 0.875rem;">{{ implode(', ', $proposal->technician->skills ?? []) }}</p>
+                                        </div>
+                                        <div>
+                                            <p class="text-secondary" style="font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.25rem;">Avg Rating</p>
+                                            <p style="font-weight: var(--font-weight-bold);">
+                                                @php $rating = $proposal->technician->averageRating(); @endphp
+                                                @if ($rating)
+                                                    ⭐ {{ number_format($rating, 1) }}
+                                                @else
+                                                    <span class="text-secondary">No ratings yet</span>
+                                                @endif
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Rate Comparison -->
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                                    <div style="background-color: rgba(255, 255, 255, 0.02); border: 1px solid var(--color-border-light); padding: 1rem; text-align: center;">
+                                        <p class="text-secondary" style="font-size: 0.875rem; margin-bottom: 0.5rem;">Original Rate</p>
+                                        <p style="font-size: 1.5rem; font-weight: var(--font-weight-bold);">${{ number_format($proposal->cost, 2) }}</p>
+                                    </div>
+                                    <div style="background-color: rgba(255, 62, 0, 0.05); border: 1px solid var(--color-accent); padding: 1rem; text-align: center;">
+                                        <p style="font-size: 0.875rem; margin-bottom: 0.5rem; color: var(--color-accent); font-weight: var(--font-weight-bold); text-transform: uppercase;">Proposed Rate</p>
+                                        <p style="font-size: 1.5rem; font-weight: var(--font-weight-bold); color: var(--color-accent);">${{ number_format($proposal->proposed_rate, 2) }}</p>
+                                        @if ($proposal->proposed_rate > $proposal->cost)
+                                            <p style="font-size: 0.75rem; color: var(--color-accent); margin-top: 0.25rem;">+${{ number_format($proposal->proposed_rate - $proposal->cost, 2) }}</p>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <!-- Request Details -->
+                                <div style="background-color: rgba(255, 255, 255, 0.02); padding: 1rem; border-left: 2px solid var(--color-accent); margin-bottom: 1.5rem;">
+                                    <p class="text-secondary" style="font-size: 0.875rem; margin-bottom: 0.5rem;"><strong>Scheduled:</strong> {{ $proposal->scheduled_at->format('M d, Y \a\t g:i A') }}</p>
+                                    <p class="text-secondary" style="font-size: 0.875rem;"><strong>Issue:</strong> {{ Str::limit($proposal->description, 100) }}</p>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    <form action="{{ route('customer.accept-proposal', $proposal) }}" method="POST" style="flex: 1; min-width: 150px;">
+                                        @csrf
+                                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.875rem;">✓ ACCEPT PROPOSAL</button>
+                                    </form>
+                                    <form action="{{ route('customer.reject-proposal', $proposal) }}" method="POST" style="flex: 1; min-width: 150px;">
+                                        @csrf
+                                        <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 0.875rem;">✗ REJECT PROPOSAL</button>
+                                    </form>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="card" style="padding: 2rem; text-align: center;">
+                                <p class="text-secondary" style="margin-bottom: 1.5rem;">No pending technician proposals.</p>
+                            </div>
+                        @endforelse
+                    </div>
                     <div style="margin-bottom: 3rem;">
                         <h2 class="display-md" style="margin-bottom: 1.5rem;">ACTIVE REQUESTS</h2>
-                        <div class="card" style="padding: 2rem; text-align: center;">
-                            <p class="text-secondary" style="margin-bottom: 1.5rem;">You have no active repair requests yet.</p>
-                            <a href="#" class="btn btn-primary">CREATE YOUR FIRST REQUEST</a>
-                        </div>
+                        @forelse ($activeRequests as $request)
+                            <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap;">
+                                    <div>
+                                        <h3 style="font-size: 1.125rem; margin-bottom: 0.5rem;">
+                                            @switch($request->service_type)
+                                                @case('plumbing')
+                                                    🔧 Plumbing
+                                                    @break
+                                                @case('electrical')
+                                                    ⚡ Electrical
+                                                    @break
+                                                @case('appliance')
+                                                    🏠 Appliance Repair
+                                                    @break
+                                                @case('hvac')
+                                                    ❄️ HVAC
+                                                    @break
+                                                @case('home-maintenance')
+                                                    🏡 Home Maintenance
+                                                    @break
+                                                @case('locksmith')
+                                                    🔐 Locksmith
+                                                    @break
+                                            @endswitch
+                                        </h3>
+                                        <p class="text-secondary">📍 {{ $request->location }}</p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <p style="font-size: 0.875rem; color: var(--color-accent); text-transform: uppercase; font-weight: var(--font-weight-bold);">IN PROGRESS</p>
+                                        <p style="font-size: 1.5rem; font-weight: var(--font-weight-bold);">${{ number_format($request->cost, 2) }}</p>
+                                    </div>
+                                </div>
+                                <p class="text-secondary" style="font-size: 0.875rem; margin-bottom: 1rem;">📞 Technician: {{ $request->technician->name ?? 'Assigned' }}</p>
+                                <p class="text-secondary">{{ Str::limit($request->description, 150) }}</p>
+                            </div>
+                        @empty
+                            <div class="card" style="padding: 2rem; text-align: center;">
+                                <p class="text-secondary" style="margin-bottom: 1.5rem;">You have no active repair requests yet.</p>
+                                <a href="{{ route('service-requests.create') }}" class="btn btn-primary">CREATE YOUR FIRST REQUEST</a>
+                            </div>
+                        @endforelse
                     </div>
 
                     <!-- Booking History Section -->

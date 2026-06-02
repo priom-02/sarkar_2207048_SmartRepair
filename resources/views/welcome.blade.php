@@ -19,6 +19,7 @@
                     <a href="#services">Services</a>
                     <a href="#how-it-works">How It Works</a>
                     <a href="{{ route('emergency') }}">Emergency</a>
+                    <a href="{{ route('technician.register') }}" style="color: var(--color-accent); text-decoration: none; font-weight: var(--font-weight-bold);">JOIN AS TECHNICIAN</a>
                     <a href="{{ route('login') }}" class="btn-secondary">Sign In</a>
                 </div>
             </div>

@@ -26,6 +26,11 @@ class User extends Authenticatable
         'bio',
         'phone',
         'address',
+        'role',
+        'years_of_experience',
+        'license_number',
+        'hourly_rate',
+        'skills',
     ];
 
     /**
@@ -48,6 +53,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'skills' => 'array',
         ];
     }
 

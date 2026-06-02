@@ -18,6 +18,9 @@ class ServiceRequest extends Model
         'location',
         'phone',
         'scheduled_at',
+        'technician_id',
+        'proposed_rate',
+        'technician_status',
     ];
 
     protected $casts = [
@@ -30,6 +33,14 @@ class ServiceRequest extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the technician assigned to this service request.
+     */
+    public function technician()
+    {
+        return $this->belongsTo(User::class, 'technician_id');
     }
 
     /**
